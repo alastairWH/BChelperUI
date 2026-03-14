@@ -1,0 +1,189 @@
+<#
+BC Container Helper UI - Configuration File
+This file contains configuration settings for the UI application
+#>
+
+# ==================== MODULE CONFIGURATION ====================
+
+<# Module Path
+   The path to your BcContainerHelper module installation
+   Leave as empty string ("") to use auto-detection
+   
+   Default: "" (auto-detect)
+   
+   Examples:
+   - "" (auto-detect - recommended)
+   - "C:\Users\xxxxxx\Documents\PowerShell\Modules\BcContainerHelper\6.1.11"
+   - "C:\Program Files\PowerShell\Modules\BcContainerHelper"
+#>
+$Config = @{
+    ModulePath = ""  # Leave empty for auto-detection
+    
+    # ==================== UI SETTINGS ====================
+    
+    <# UI Theme and Layout
+       Customize the appearance of the application
+    #>
+    UI = @{
+        # Window dimensions (pixels)
+        WindowWidth  = 1000
+        WindowHeight = 700
+        
+        # Enable auto-refresh of container list on startup
+        AutoRefreshOnStart = $true
+        
+        # Refresh interval for container status (minutes)
+        # Set to 0 to disable auto-refresh
+        AutoRefreshInterval = 5
+        
+        # Show tooltips
+        ShowTooltips = $true
+        
+        # Remember last selected container on restart
+        RememberLastContainer = $true
+    }
+    
+    # ==================== LOGGING SETTINGS ====================
+    
+    <# Activity Log Configuration
+       Control how operations are logged and displayed
+    #>
+    Logging = @{
+        # Maximum lines to keep in activity log
+        # Older entries will be automatically cleared
+        MaxLogLines = 1000
+        
+        # Log levels to display
+        # Options: "INFO", "SUCCESS", "ERROR", "WARNING"
+        LogLevels = @("INFO", "SUCCESS", "ERROR", "WARNING")
+        
+        # Save log to file
+        SaveLogToFile = $false
+        LogFilePath = "C:\temp\BCHelperUI-Log.txt"
+        
+        # Timestamp format
+        TimestampFormat = "HH:mm:ss"
+    }
+    
+    # ==================== OPERATION TIMEOUTS ====================
+    
+    <# Timeouts for various operations (seconds)
+       Adjust based on your system performance
+    #>
+    Timeouts = @{
+        # Container start operation timeout
+        ContainerStartTimeout = 300  # 5 minutes
+        
+        # Container stop operation timeout
+        ContainerStopTimeout = 60    # 1 minute
+        
+        # Container restart timeout
+        ContainerRestartTimeout = 120 # 2 minutes
+        
+        # User creation timeout
+        UserCreationTimeout = 60     # 1 minute
+        
+        # Container list refresh timeout
+        RefreshTimeout = 30          # 30 seconds
+    }
+    
+    # ==================== CONFIRMATION DIALOGS ====================
+    
+    <# Confirmation Settings
+       Control which operations require user confirmation
+    #>
+    Confirmations = @{
+        # Require confirmation before stopping container
+        ConfirmStop = $true
+        
+        # Require confirmation before removing container
+        ConfirmRemove = $true
+        
+        # Require confirmation before creating users
+        ConfirmUserCreation = $false
+    }
+    
+    # ==================== DEFAULT VALUES ====================
+    
+    <# Default Values for Operations
+       These values are used as defaults when creating resources
+    #>
+    Defaults = @{
+        # Default user domain (for Windows users)
+        UserDomain = "LOCALHOST"
+        
+        # Default language for new containers
+        ContainerLanguage = "en-US"
+        
+        # Default tenant name (for user operations)
+        DefaultTenant = "default"
+    }
+    
+    # ==================== ADVANCED SETTINGS ====================
+    
+    <# Advanced Configuration
+       These settings are for advanced users
+    #>
+    Advanced = @{
+        # Enable verbose output
+        VerboseMode = $false
+        
+        # Enable debug mode (very detailed logging)
+        DebugMode = $false
+        
+        # Pause on errors (for debugging)
+        PauseOnError = $false
+        
+        # Enable experimental features
+        ExperimentalFeatures = $false
+        
+        # Custom PowerShell execution policy
+        ExecutionPolicy = "RemoteSigned"
+    }
+}
+
+<#
+USAGE NOTES:
+
+1. RECOMMENDED: Leave ModulePath as "" for auto-detection
+   - The app will automatically find BcContainerHelper
+   - Works on any machine with the module installed
+   - No manual configuration needed!
+
+2. CUSTOM PATH: If auto-detection fails, specify the path:
+   - Find the path with: Get-Module -ListAvailable BcContainerHelper | Select Path
+   - Set ModulePath = "C:\your\path\here"
+
+3. ADJUSTING TIMEOUTS: If operations timeout:
+   - Increase ContainerStartTimeout (slow systems may need 600+ seconds)
+   - Increase other timeouts as needed
+   - Check system resources if timeouts occur frequently
+
+4. SAVING THIS FILE:
+   - Copy this file to: Config.ps1 (same folder)
+   - Edit the values you want to customize
+   - Leave other values as-is for defaults
+   - The main script will auto-load your Config.ps1 if it exists
+
+5. TO USE YOUR CONFIGURATION:
+   - Save this file as Config.ps1 in the BChelperUI folder
+   - The app will automatically use your custom settings
+   - No code changes needed!
+
+EXAMPLE CONFIG.PS1:
+
+$Config = @{
+    ModulePath = ""  # Auto-detect
+    UI = @{
+        WindowWidth = 1200
+        WindowHeight = 800
+        AutoRefreshInterval = 10  # Check every 10 minutes
+    }
+    Timeouts = @{
+        ContainerStartTimeout = 600  # 10 minutes for slow systems
+    }
+}
+
+#>
+
+return $Config
