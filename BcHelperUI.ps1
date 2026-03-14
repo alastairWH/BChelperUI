@@ -31,12 +31,17 @@ function Find-BcContainerHelperModule {
     # Search in common module locations
     $searchPaths = @(
         "$PSHome\Modules",
-        if ($PROFILE) { Join-Path (Split-Path $PROFILE) "Modules" },
         "$env:USERPROFILE\Documents\PowerShell\Modules",
         "$env:USERPROFILE\Documents\WindowsPowerShell\Modules",
         "C:\Program Files\PowerShell\Modules",
         "C:\Windows\System32\WindowsPowerShell\v1.0\Modules"
     )
+    
+    # Add user profile modules path if available
+    if ($PROFILE) {
+        $profileModules = Join-Path (Split-Path $PROFILE) "Modules"
+        $searchPaths = @($profileModules) + $searchPaths
+    }
     
     foreach ($searchPath in $searchPaths) {
         if (-not (Test-Path $searchPath)) { continue }
@@ -130,6 +135,11 @@ function Refresh-UserDisplay {
         $global:rtbUserInfo.Text = "Error retrieving users from container: $global:CurrentContainer`n`nMake sure the container is running and has a default tenant."
     }
 }
+
+function Update-ContainerComboBox {
+    <#
+    .SYNOPSIS
+        Updates the container selection combobox with current containers
     #>
     $script:cbContainerName.Items.Clear()
     
